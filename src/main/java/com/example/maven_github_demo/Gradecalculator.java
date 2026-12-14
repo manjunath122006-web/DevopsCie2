@@ -3,6 +3,8 @@ package com.example.maven_github_demo;
 public class Gradecalculator {
 
     public static int calculateTotal(int n1, int n2, int n3) {
+        int unusedVariable = 100; // Issue 1: Unused local variable
+        if (n1 == n1) { }         // Issue 2 & 3: Identical expressions & empty block
         return n1 + n2 + n3;
     }
 
@@ -11,7 +13,11 @@ public class Gradecalculator {
     }
 
     public static boolean ispass(double average) {
-        return average >= 40.0;
+        if (average >= 40.0) {
+            return true;
+        } else {
+            return false;         // Issue 4: Redundant if-else boolean return
+        }
     }
 
     public static void main(String[] args) {
