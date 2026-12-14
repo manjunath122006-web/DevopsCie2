@@ -8,8 +8,8 @@ pipeline {
 
     environment {
         SONAR_HOST_URL = 'http://localhost:9000'
-        SONAR_PROJECT_KEY = 'simple-calculator1'
-        SONAR_PROJECT_NAME = 'simple calculator1'
+        SONAR_PROJECT_KEY = 'DevopsCie2'
+        SONAR_PROJECT_NAME = 'DevopsCie2'
     }
 
     stages {
@@ -53,7 +53,7 @@ pipeline {
                 echo 'Validating SonarQube token'
                 withCredentials([
                     string(
-                        credentialsId: 'FINAL',
+                        credentialsId: 'Devopscie2',
                         variable: 'SONAR_TOKEN'
                     )
                 ]) {
@@ -68,10 +68,10 @@ pipeline {
         stage('SonarQube Analysis') {
             steps {
                 echo 'Starting SonarQube static code analysis'
-                withSonarQubeEnv('SonarQube-Local') {
+                withSonarQubeEnv('second-assessment') {
                     withCredentials([
                         string(
-                            credentialsId: 'FINAL',
+                            credentialsId: 'Devopscie2',
                             variable: 'SONAR_TOKEN'
                         )
                     ]) {
