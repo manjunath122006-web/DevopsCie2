@@ -3,8 +3,8 @@ package com.example.maven_github_demo;
 public class Gradecalculator {
 
     public static int calculateTotal(int n1, int n2, int n3) {
-        int unusedVariable = 100; // Issue 1: Unused local variable
-        if (n1 == n1) { }         // Issue 2 & 3: Identical expressions & empty block
+        int unusedVariable = 100;
+        if (n1 == n1) { }         
         return n1 + n2 + n3;
     }
 
